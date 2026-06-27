@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Shree Sai Digital Library - Premium AC self-study library with separate boys & girls zones, high-speed internet, 24x7 CCTV. Monthly ₹600 / Yearly ₹6100.">
+<title>Shree Sai Digital Library — Premium Self-Study Space</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  line-height: 1.6;
+  color: #e0e0e0;
+  background: #1a1a2e;
+  overflow-x: hidden;
+}
+
+header {
+  background: linear-gradient(135deg, #0099ff 0%, #0073b8 100%);
+  color: white;
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 20px rgba(0, 153, 255, 0.3);
+}
+
+nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  animation: slideInDown 0.6s ease-out;
+}
+
+.logo-svg {
+  width: 50px;
+  height: 50px;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+}
+
+.logo-text {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: white;
+}
+
+nav ul {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  transition: color 0.3s;
+  font-size: 0.95rem;
+  animation: slideInDown 0.6s ease-out;
+  animation-fill-mode: both;
+  cursor: pointer;
+}
+
+nav a:hover {
+  color: white;
+}
+
+.hero {
+  background: linear-gradient(135deg, #0099ff 0%, #0073b8 100%);
+  color: white;
+  padding: 6rem 2rem;
+  text-align: center;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-content {
+  max-width: 700px;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.hero p {
+  font-size: 1.3rem;
+  margin-bottom: 2rem;
+  opacity: 0.95;
+  line-height: 1.5;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: slideInUp 0.8s ease-out 0.2s both;
+}
+
+button {
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: white;
+  color: #0099ff;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.btn-secondary {
+  background: rgba(255,255,255,0.2);
+  color: white;
+  border: 2px solid white;
+}
+
+.btn-secondary:hover {
+  background: rgba(255,255,255,0.3);
+  transform: translateY(-2px);
+}
+
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 4rem;
+  margin-top: 3rem;
+  flex-wrap: wrap;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  display: block;
+  animation: countUp 2s ease-out 0.5s forwards;
+  opacity: 0;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  opacity: 0.8;
+  margin-top: 0.5rem;
+}
+
+section {
+  padding: 4rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+h2 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  color: #ffffff;
+}
+
+.section-subtitle {
+  color: #0099ff;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.feature-card {
+  padding: 2rem;
+  background: #252d42;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  animation: slideInUp 0.6s ease-out both;
+}
+
+.feature-card:nth-child(1) { animation-delay: 0.1s; }
+.feature-card:nth-child(2) { animation-delay: 0.2s; }
+.feature-card:nth-child(3) { animation-delay: 0.3s; }
+.feature-card:nth-child(4) { animation-delay: 0.4s; }
+.feature-card:nth-child(5) { animation-delay: 0.5s; }
+.feature-card:nth-child(6) { animation-delay: 0.6s; }
+.feature-card:nth-child(7) { animation-delay: 0.7s; }
+.feature-card:nth-child(8) { animation-delay: 0.8s; }
+.feature-card:nth-child(9) { animation-delay: 0.9s; }
+.feature-card:nth-child(10) { animation-delay: 1s; }
+.feature-card:nth-child(11) { animation-delay: 1.1s; }
+.feature-card:nth-child(12) { animation-delay: 1.2s; }
+.feature-card:nth-child(13) { animation-delay: 1.3s; }
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(0, 153, 255, 0.2);
+  border-color: #0099ff;
+}
+
+.feature-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.feature-card:hover .feature-icon {
+  transform: scale(1.2) rotate(5deg);
+}
+
+.feature-card h3 {
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.feature-card p {
+  color: #b0b0b0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.zones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.zone-card {
+  background: #252d42;
+  border: 2px solid #0099ff;
+  border-radius: 12px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  transition: all 0.4s ease;
+  animation: slideInUp 0.6s ease-out both;
+}
+
+.zone-card:nth-child(1) { animation-delay: 0.1s; }
+.zone-card:nth-child(2) { animation-delay: 0.2s; }
+.zone-card:nth-child(3) { animation-delay: 0.3s; }
+.zone-card:nth-child(4) { animation-delay: 0.4s; }
+
+.zone-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 20px 50px rgba(0, 153, 255, 0.3);
+  border-color: #00bfff;
+}
+
+.zone-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #0099ff 0%, #0073b8 100%);
+  color: white;
+  padding: 0.5rem 1.5rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  letter-spacing: 0.5px;
+}
+
+.zone-card h3 {
+  font-size: 1.5rem;
+  color: #ffffff;
+  margin: 1rem 0;
+}
+
+.zone-card p {
+  color: #b0b0b0;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.pricing {
+  background: #0f0f23;
+  padding: 4rem 2rem !important;
+}
+
+.pricing h2, .pricing .section-subtitle {
+  color: white;
+}
+
+.pricing-desc {
+  color: rgba(224, 224, 224, 0.8);
+  max-width: 600px;
+  margin: 1rem auto 3rem;
+  font-size: 1.05rem;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.price-card {
+  background: #252d42;
+  border-radius: 12px;
+  padding: 2.5rem;
+  text-align: center;
+  transition: all 0.4s ease;
+  position: relative;
+  animation: slideInUp 0.6s ease-out both;
+  border: 2px solid #333;
+}
+
+.price-card:nth-child(1) { animation-delay: 0.1s; }
+.price-card:nth-child(2) { animation-delay: 0.2s; }
+
+.price-card:hover {
+  transform: translateY(-15px);
+  box-shadow: 0 30px 60px rgba(0, 153, 255, 0.2);
+  border-color: #0099ff;
+}
+
+.badge-best {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #0099ff 0%, #0073b8 100%);
+  color: white;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.price-card h3 {
+  color: #ffffff;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+}
+
+.price {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #0099ff;
+  margin: 1rem 0;
+}
+
+.price-subtitle {
+  color: #b0b0b0;
+  font-size: 0.95rem;
+  margin-bottom: 2rem;
+}
+
+.features-list {
+  text-align: left;
+  margin: 2rem 0;
+  font-size: 0.95rem;
+  line-height: 2;
+}
+
+.features-list li {
+  list-style: none;
+  color: #b0b0b0;
+  padding-left: 1.5rem;
+  position: relative;
+}
+
+.features-list li:before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #0099ff;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.contact-section {
+  background: #252d42;
+  text-align: center;
+  border-radius: 12px;
+  padding: 3rem 2rem;
+  margin-top: 3rem;
+  animation: fadeInUp 0.8s ease-out;
+  border: 2px solid #0099ff;
+}
+
+.contact-section h3 {
+  color: #ffffff;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.contact-section > p {
+  color: #b0b0b0;
+  margin-bottom: 2rem;
+}
+
+.contact-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+.contact-item {
+  background: #1a1a2e;
+  padding: 1.5rem;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  border: 1px solid #333;
+}
+
+.contact-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 153, 255, 0.1);
+  border-color: #0099ff;
+}
+
+.contact-item strong {
+  color: #0099ff;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.contact-item p {
+  color: #b0b0b0;
+  margin: 0.5rem 0;
+}
+
+.contact-item a {
+  color: #0099ff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.contact-item a:hover {
+  color: #00bfff;
+  text-decoration: underline;
+}
+
+.hours {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 2px solid #333;
+  color: #b0b0b0;
+}
+
+.hours strong {
+  color: #ffffff;
+}
+
+.hours p:first-child {
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 1rem;
+}
+
+footer {
+  background: #0f0f23;
+  color: #b0b0b0;
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+footer p {
+  margin: 0.5rem 0;
+  font-size: 0.95rem;
+}
+
+footer strong {
+  color: #ffffff;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes countUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+  
+  .hero p {
+    font-size: 1rem;
+  }
+  
+  h2 {
+    font-size: 2rem;
+  }
+  
+  nav ul {
+    gap: 1rem;
+    font-size: 0.85rem;
+  }
+  
+  .stats {
+    gap: 2rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo-container">
+      <svg class="logo-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- Wifi symbol -->
+        <circle cx="100" cy="50" r="8" fill="#0099ff"/>
+        <path d="M 75 35 Q 100 60 125 35" stroke="#0099ff" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M 65 25 Q 100 60 135 25" stroke="#0099ff" stroke-width="5" fill="none" stroke-linecap="round"/>
+        
+        <!-- Stacked books -->
+        <rect x="60" y="75" width="80" height="12" fill="#1B6B5F" rx="2"/>
+        <rect x="58" y="90" width="84" height="12" fill="#FFB84D" rx="2"/>
+        <rect x="56" y="105" width="88" height="12" fill="#FFA500" rx="2"/>
+        <rect x="54" y="120" width="92" height="12" fill="#FF6B35" rx="2"/>
+        
+        <!-- Text -->
+        <text x="100" y="155" font-size="16" font-weight="bold" text-anchor="middle" fill="#0C3D3E" font-family="Arial">SHREE SAI</text>
+        <text x="100" y="172" font-size="10" text-anchor="middle" fill="#0C3D3E" font-family="Arial" letter-spacing="2">DIGITAL LIBRARY</text>
+      </svg>
+      <span class="logo-text">Shree Sai</span>
+    </div>
+    <ul>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#zones">Zones</a></li>
+      <li><a href="#pricing">Membership</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Your Premium Self-Study Space Awaits</h1>
+    <p>Modern, air-conditioned study hub with separate zones, extended hours, and everything you need to focus.</p>
+    
+    <div class="cta-buttons">
+      <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Join Now</button>
+      <button class="btn-secondary" onclick="document.getElementById('features').scrollIntoView({behavior: 'smooth'})">Learn More</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-value">7AM</span>
+        <span class="stat-label">Opening Time</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value">₹600</span>
+        <span class="stat-label">Monthly Plan</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value">2</span>
+        <span class="stat-label">Separate Zones</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="section-subtitle">Facilities</div>
+  <h2>A Modern Self-Study Space for Bright Minds</h2>
+  
+  <div class="features">
+    <div class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <h3>High-Speed Internet</h3>
+      <p>Fast, reliable connectivity for seamless online learning and research.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">❄️</div>
+      <h3>Fully Air Conditioned (AC)</h3>
+      <p>Climate-controlled comfort throughout the year for uninterrupted focus.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔌</div>
+      <h3>100% Power Backup</h3>
+      <p>Never worry about losing power during your critical study sessions.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💧</div>
+      <h3>RO Purified Drinking Water</h3>
+      <p>Clean, safe drinking water available throughout the library.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📹</div>
+      <h3>24x7 CCTV Surveillance</h3>
+      <p>Your safety is our priority with round-the-clock monitoring.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔋</div>
+      <h3>Charging Points at Every Seat</h3>
+      <p>Keep your devices fully charged and stay connected all day.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🚗</div>
+      <h3>Parking Facility</h3>
+      <p>Convenient parking available for all members.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🪑</div>
+      <h3>Comfortable & Spacious Seating</h3>
+      <p>Ergonomic desks designed for long study hours with maximum comfort.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔇</div>
+      <h3>Soundproof & Quiet Study Zones</h3>
+      <p>Dedicated quiet areas for undisturbed, focused learning.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📚</div>
+      <h3>Individual Study Desks</h3>
+      <p>Private desk spaces for concentrated studying without distractions.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📰</div>
+      <h3>Wide Collection of Magazines</h3>
+      <p>Access to diverse magazines for expanded knowledge and learning.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🗞️</div>
+      <h3>Daily Newspapers in Multiple Languages</h3>
+      <p>Stay updated with daily newspapers available in various languages.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💻</div>
+      <h3>Separate Online Exam Cabin</h3>
+      <p>Dedicated space for taking online exams in a secure environment.</p>
+    </div>
+  </div>
+</section>
+
+<section id="zones">
+  <div class="section-subtitle">The Space</div>
+  <h2>Four zones. One focused experience.</h2>
+  <p style="color: #b0b0b0; margin-top: 1rem; margin-bottom: 3rem;">Thoughtfully designed sections so every student feels safe, comfortable and in flow.</p>
+  
+  <div class="zones">
+    <div class="zone-card">
+      <div class="zone-badge">Zone A</div>
+      <h3>Boys Section</h3>
+      <p>Dedicated quiet study hall with private desks, charging points, and a focused atmosphere built for deep work.</p>
+    </div>
+    <div class="zone-card">
+      <div class="zone-badge">Zone B</div>
+      <h3>Girls Section</h3>
+      <p>Separate secure section designed for comfort, privacy and concentration with 24×7 monitored access.</p>
+    </div>
+    <div class="zone-card">
+      <div class="zone-badge">Zone C</div>
+      <h3>Lunch & Rest Area</h3>
+      <p>Take a breather — dedicated dining and relaxation lounge to recharge between study sessions.</p>
+    </div>
+    <div class="zone-card">
+      <div class="zone-badge">Zone D</div>
+      <h3>Attached Toilets</h3>
+      <p>Hygienic, well-maintained washrooms for both sections — no leaving the library.</p>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="pricing">
+  <div class="section-subtitle">Membership</div>
+  <h2>Simple, honest pricing.</h2>
+  <p class="pricing-desc">Choose the plan that works best for you. All plans include full access to every facility.</p>
+  
+  <div class="pricing-grid">
+    <div class="price-card">
+      <h3>Monthly Plan</h3>
+      <div class="price">₹600</div>
+      <div class="price-subtitle">per month</div>
+      <p style="color: #b0b0b0; margin-bottom: 1.5rem;">Perfect to try the space or for short prep cycles.</p>
+      <ul class="features-list">
+        <li>1 Student access</li>
+        <li>Extended hours entry</li>
+        <li>All facilities included</li>
+        <li>Boys / Girls zone seat</li>
+        <li>Lunch & rest area access</li>
+      </ul>
+      <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Get Monthly Plan</button>
+    </div>
+    <div class="price-card">
+      <div class="badge-best">BEST VALUE</div>
+      <h3>Yearly Plan</h3>
+      <div class="price">₹6,100</div>
+      <div class="price-subtitle">per year (Save ₹1,100)</div>
+      <p style="color: #b0b0b0; margin-bottom: 1.5rem;">Full year with locked-in seat priority.</p>
+      <ul class="features-list">
+        <li>1 Student access</li>
+        <li>Full year, locked-in seat</li>
+        <li>All facilities included</li>
+        <li>Boys / Girls zone seat</li>
+        <li>Lunch & rest area access</li>
+        <li>Online exam cabin access</li>
+      </ul>
+      <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Get Yearly Plan</button>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact-section">
+  <h3>Reserve your seat today</h3>
+  <p>Walk in for a free tour or reach out through any of these channels — we'd love to show you around!</p>
+  
+  <div class="contact-info">
+    <div class="contact-item">
+      <strong>📞 Call Us</strong>
+      <p><a href="tel:+918949211121">8949211121</a></p>
+      <p><a href="tel:+918619590391">8619590391</a></p>
+    </div>
+    <div class="contact-item">
+      <strong>📍 Location</strong>
+      <p>Near Kaya Mandir<br>Surajgarh</p>
+      <p style="font-size: 0.85rem; color: #888; margin-top: 0.5rem;">Visit for a free tour</p>
+    </div>
+    <div class="contact-item">
+      <strong>📱 Instagram</strong>
+      <p><a href="https://instagram.com/shreesaidigitallibrary" target="_blank">@shreesaidigitallibrary</a></p>
+      <p style="font-size: 0.85rem; color: #888; margin-top: 0.5rem;">Message us anytime</p>
+    </div>
+  </div>
+
+  <div class="hours">
+    <p><strong>⏰ Opening Hours</strong></p>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; max-width: 400px; margin-left: auto; margin-right: auto;">
+      <div style="background: rgba(0, 153, 255, 0.1); padding: 1rem; border-radius: 8px; border-left: 3px solid #0099ff;">
+        <p style="font-weight: 600; color: #0099ff; margin-bottom: 0.5rem;">Monday - Saturday</p>
+        <p style="color: #e0e0e0; font-size: 0.95rem;">7:00 AM - 8:00 PM</p>
+      </div>
+      <div style="background: rgba(0, 153, 255, 0.1); padding: 1rem; border-radius: 8px; border-left: 3px solid #0099ff;">
+        <p style="font-weight: 600; color: #0099ff; margin-bottom: 0.5rem;">Sunday</p>
+        <p style="color: #e0e0e0; font-size: 0.95rem;">7:00 AM - 5:00 PM</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><strong>Shree Sai Digital Library</strong></p>
+  <p>Premium Self-Study Space in Surajgarh, Rajasthan</p>
+  <p style="margin-top: 1.5rem; font-size: 0.9rem; opacity: 0.7;">© 2026 Shree Sai Digital Library. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
